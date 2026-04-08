@@ -1,0 +1,51 @@
+<div class="container mt-4">
+  <div class="card shadow update-card">
+    <div class="card-header">
+      <h5 class="mb-0">Modifier un Étudiant</h5>
+    </div>
+    <div class="card-body">
+      @if (errorMessage) {
+        <div class="alert alert-danger">{{ errorMessage }}</div>
+      }
+      @if (currentEtudiant.idEtudiant) {
+        <form (ngSubmit)="updateEtudiant()">
+          <div class="mb-3">
+            <label class="form-label">ID</label>
+            <input type="text" [ngModel]="currentEtudiant.idEtudiant" name="idEtudiant" class="form-control" readonly>
+          </div>
+          <div class="mb-3">
+            <label for="nomInput" class="form-label">Nom</label>
+            <input id="nomInput" type="text" [(ngModel)]="currentEtudiant.nomEtudiant" name="nomEtudiant" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="prenomInput" class="form-label">Prénom</label>
+            <input id="prenomInput" type="text" [(ngModel)]="currentEtudiant.prenomEtudiant" name="prenomEtudiant" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="emailInput" class="form-label">Email</label>
+            <input id="emailInput" type="email" [(ngModel)]="currentEtudiant.email" name="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="dateInput" class="form-label">Date de Naissance</label>
+            <input id="dateInput" type="date" [(ngModel)]="currentEtudiant.dateNaissance" name="dateNaissance" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label for="classeSelect" class="form-label">Classe</label>
+            <select id="classeSelect" [(ngModel)]="currentEtudiant.classe" name="classe" class="form-select">
+              <option [ngValue]="null">-- Choisir une classe --</option>
+              @for (classe of classes; track classe.idClasse) {
+                <option [ngValue]="classe">{{ classe.nomClasse }}</option>
+              }
+            </select>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">Enregistrer</button>
+            <a routerLink="/etudiants" class="btn btn-secondary">Annuler</a>
+          </div>
+        </form>
+      } @else {
+        <p class="text-center text-muted">Chargement en cours...</p>
+      }
+    </div>
+  </div>
+</div>

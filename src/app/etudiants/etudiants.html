@@ -1,0 +1,52 @@
+<div class="container mt-4">
+  @if (errorMessage) {
+    <div class="alert alert-danger">{{ errorMessage }}</div>
+  }
+  <div class="card shadow mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Liste des Étudiants</h5>
+      <a class="btn btn-primary btn-sm" routerLink="/add-etudiants">+ Ajouter</a>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-striped table-hover mb-0">
+        @if (etudiants.length === 0) {
+          <caption>
+            <h5 class="text-center text-muted py-3">Aucun étudiant trouvé.</h5>
+          </caption>
+        }
+        <thead class="table-dark">
+          <tr>
+            <th>N°</th>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Email</th>
+            <th>Classe</th>
+            <th>Date Naissance</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (etudiant of etudiants; track etudiant.idEtudiant; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ etudiant.idEtudiant }}</td>
+              <td>{{ etudiant.nomEtudiant }}</td>
+              <td>{{ etudiant.prenomEtudiant }}</td>
+              <td>{{ etudiant.email }}</td>
+              <td>{{ etudiant.classe?.nomClasse }}</td>
+              <td>{{ etudiant.dateNaissance | date:'dd/MM/yyyy' }}</td>
+              <td>
+                <a class="btn btn-success btn-sm me-1" [routerLink]="['/updateEtudiant', etudiant.idEtudiant]">Modifier</a>
+                <button class="btn btn-danger btn-sm" (click)="supprimerEtudiant(etudiant)">Supprimer</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer text-muted text-end">
+      Total : {{ etudiants.length }} étudiant(s)
+    </div>
+  </div>
+</div>
